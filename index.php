@@ -1,15 +1,26 @@
 <?php
 require_once 'datas.php';
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 $erreur = '';
+
 if (isset($_POST['connexion'])) {
-    foreach ($_SESSION['utilisateurs'] as $id => $u) {
-        if ($u['login'] === post('login') && password_verify(post('mot_de_passe'), $u['mot_de_passe'])) {
+    $login = trim($_POST['login'] ?? '');
+    $motDePasse = $_POST['mot_de_passe'] ?? '';
+    $utilisateurs = $_SESSION['utilisateurs'] ?? [];
+
+    foreach ($utilisateurs as $id => $u) {
+        if ($u['login'] === $login && password_verify($motDePasse, $u['mot_de_passe'])) {
             session_regenerate_id(true);
             $_SESSION['utilisateur'] = $id;
             header('Location: accueil.php');
             exit;
         }
     }
+
     $erreur = 'Login ou mot de passe incorrect.';
 }
 ?>
