@@ -1,14 +1,13 @@
 <?php
 $menu = ['accueil.php' => 'Tableau de bord', 'listeLivre.php' => 'Livres', 'listeLecteur.php' => 'Lecteurs',
          'listeCategorie.php' => 'Catégories', 'listeEmprunt.php' => 'Emprunts'];
-$page = $page ?? 'accueil.php';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $menu[$page] ?? 'Bibliothèque' ?></title>
+    <title><?= $menu[$page] ?></title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         /* Le toast disparaît seul après 4 secondes. */
@@ -27,4 +26,4 @@ $page = $page ?? 'accueil.php';
     </nav>
 </aside>
 <main class="min-w-0 flex-1 p-6 md:p-10">
-    <h1 class="mb-8 text-3xl font-bold"><?= $menu[$page] ?? 'Bibliothèque' ?></h1>
+    <h1 class="mb-8 text-3xl font-bold"><?= $menu[$page] ?></h1>

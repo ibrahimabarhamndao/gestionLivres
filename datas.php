@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-// Données de départ
+// Données de départ (un tableau par relation du MLD). La clé est la clé primaire.
 $initial = [
     'utilisateurs' => [1 => ['login' => 'admin', 'mot_de_passe' => password_hash('admin123', PASSWORD_DEFAULT)]],
     'categories'   => [1 => ['nom' => 'Roman'], 2 => ['nom' => 'Informatique']],
